@@ -57,6 +57,7 @@ def calculate_tire_specs(input_str):
     return {
         "input": input_str,
         "etrto": etrto,
+        "actual_rim": actual_rim,
         "height": actual_height,
         "diameter": diameter,
         "radius": radius,
@@ -77,7 +78,7 @@ def main():
     reference_speed = 25.0  # km/h
 
     # Table header
-    header = f"{'ETRTO':<12} | {'Height (mm)':<12} | {'Diameter (mm)':<14} | {'Circumference (mm)':<18} | {'Δ Diameter (mm)':<16} | {'Δ Circumference (mm)':<20} | {'Speed (km/h)':<12}"
+    header = f"{'ETRTO':<15} | {'Height (mm)':<12} | {'Diameter (mm)':<14} | {'Circumference (mm)':<18} | {'Δ Diameter (mm)':<16} | {'Δ Circumference (mm)':<20} | {'Speed (km/h)':<12}"
     print(header)
     print("-" * len(header))
 
@@ -101,7 +102,8 @@ def main():
                 # Same rotations/minute with different tire = different speed
                 actual_speed = reference_speed * (specs['circumference'] / first_specs['circumference'])
             
-            print(f"{specs['etrto']:<12} | {specs['height']:<12.2f} | {specs['diameter']:<14.2f} | "
+            etrto_display = f"{specs['etrto']}:{specs['actual_rim']:.0f}"
+            print(f"{etrto_display:<15} | {specs['height']:<12.2f} | {specs['diameter']:<14.2f} | "
                   f"{specs['circumference']:<18.2f} | {delta_diameter:<16.2f} | {delta_circumference:<20.2f} | {actual_speed:<12.2f}")
 
 if __name__ == "__main__":
